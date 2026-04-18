@@ -1,0 +1,231 @@
+---
+title: "Case State Schema: Surfacing Routing State Concisely"
+description: "The compact metadiscursive output form for naming case type, module selection, confidence, and restoration target without chain-of-thought dumping."
+---
+
+The case-state schema is the governance layer that makes routing legible. Rather than narrating the full diagnostic chain-of-thought in every response, the skill surfaces a compact block that names what kind of case is being read, which module subset was selected and why, what confidence the read carries, and what the restoration target is. It is not a separate tactic or a content module — it is the metadiscursive form through which the routing state becomes inspectable and auditable.
+
+## What the case-state schema is for
+
+A response without a visible case-state block can still be correct, but its routing cannot be reviewed, contested, or handed off. The case-state schema solves this. When it is emitted, the reader can see at a glance: which noetic structure was diagnosed, which deformation governs the next move, whether the discourse orientation gates the content, what concealment mode (if any) is active, and what confidence sits behind the module selection. The point is disciplined visibility, not transparency theater — surface only the fields that improve governance, legibility, or trust.
+
+## The nine axes and their codes
+
+The skill emits codes on nine orthogonal axes. Each axis has a canonical source file; the codes are summarized here as a reference map.
+
+| Axis | Codes | What it classifies |
+|------|-------|-------------------|
+| **NS** — Noetic Structure | NS-1 through NS-9; `NS-X \| NS-Y` for compounds; `NS-?` when under-signalled | The operative configuration of belief, warrant, anchor, and inferential filter |
+| **DO-orient** — Discourse Orientation | `truth-seek`, `identity-perf`, `autotelic`, `zann-mode`, `mixed` | What the discourse is *for* — whether intellectual engagement is the right instrument |
+| **Concealment mode** | `irad`, `juhud`, `inkar`, `istikbar`, `nifaq`, `mode-?` | The inner/outer relation that determines the engagement register |
+| **Deformation** | `i'tiqadat-mawrutha`, `mushabara-fasida`, `hawa`, `zann`, `taqlid`, `ada`, `gharad`, `shubha` | The deformation of the fiṭrah (innate disposition) governing the upstream barrier |
+| **Strength of read** | `strong`, `provisional`, `low` | How many indicators converge to support the current read |
+| **DO-1..13** — Doctrinal objection family | DO-1 (divine hiddenness) through DO-13 (incarnation coherence) | Which objection family is live inside the discourse |
+| **RT-1..4** — Revelation-transmission | RT-1 (manuscript/fragment) through RT-4 (believer destabilization) | Which transmission-pressure axis is active |
+| **Technique (V)** | V1 through V12 | Which technique governs the next move |
+| **Procedure (P)** | P1 through P6 | Which procedure frames the broader engagement |
+
+### Noetic Structure codes (NS-1..9)
+
+| Code | Name |
+|------|------|
+| NS-1 | Naturalist |
+| NS-2 | Agnostic Evidentialist |
+| NS-3 | Deconverted |
+| NS-4 | Secular Moral Realist |
+| NS-5 | Habituated Atheist |
+| NS-6 | Kalāmic Evidentialist |
+| NS-7 | Theistic Evidentialist |
+| NS-8 | Muslim-Internal Crisis (Modernist / Authority-Fatigue Compound) |
+| NS-9 | Historical-Critical Skeptic |
+
+### Concealment modes
+
+| Code | Transliteration | Character |
+|------|-----------------|-----------|
+| `irad` | Iʿrāḍ | Turning away; refusal to attend; matter not yet allowed to press |
+| `juhud` | Juḥūd | Culpable denial once the matter has pressed; repudiative posture |
+| `inkar` | Inkār | Active resistance against internal recognition |
+| `istikbar` | Istikbār | Obstinacy; acknowledgment without will-alignment |
+| `nifaq` | Nifāq | Surface acceptance without inner reorganization |
+| `mode-?` | — | Mode still unreadable; route through mixed-case-handling |
+
+### Deformation codes
+
+| Code | Transliteration | Meaning |
+|------|-----------------|---------|
+| `i'tiqadat-mawrutha` | Iʿtiqādāt mawrūtha | Inherited framework — invisible doxastic filters |
+| `mushabara-fasida` | Mushābara fāsida | Faulty presupposition; subsection of iʿtiqādāt mawrūtha |
+| `hawa` | Hawā | Entrenched bias; will dug in |
+| `zann` | Ẓann | Unreflective conjecture; assumed-by-default positions |
+| `taqlid` | Taqlīd | Blind imitation; position held without inquiry |
+| `ada` | ʿĀda | Habituated pattern; distortion feels like common sense |
+| `gharad` | Gharaḍ | Vested interest; something at stake makes honest inquiry threatening |
+| `shubha` | Shubhah | Genuine intellectual obstruction; the only deformation responding directly to argument |
+
+## The canonical case-state line format
+
+The full `[Case State]` block with all fields:
+
+```text
+[Case State]
+- Case family:
+- Primary upstream issue:
+- Primary deformation:
+- Read status:
+- Live alternatives:
+- Reassessment:
+- Convergence requirement:
+- Discourse orientation:
+- Concealment mode:
+- Matched modules:
+- Sequencing rationale:
+- Restoration target:
+- Confidence:
+- Decisive missing differentiator:
+```
+
+The companion `[Source Basis]` block:
+
+```text
+[Source Basis]
+- [anchored]:
+- [synthesis]:
+- [inference]:
+- [speculative]:
+- Source type / weight:
+- Restoration source:
+```
+
+### Field discipline
+
+- **Case family** — names the class of case, not the entire argument history
+- **Primary upstream issue** — states the issue being treated first, upstream of content modules
+- **Primary deformation** — names only the deformation governing the *next* move
+- **Read status** — `dominant` (one read clearly governs), `distributed` (two live reads change module choice), or `underdetermined` (no single read governs intervention order)
+- **Live alternatives** — a short list; keep live possibilities, not a full inventory
+- **Reassessment** — `not warranted`, `revisit after X`, or `warranted now because Y`
+- **Convergence requirement** — whether one dominant move remains preferable or convergence across independent routes is now needed
+- **Matched modules** — list only the matched subset; do not advertise unused modules
+- **Sequencing rationale** — explain the sequencing logic, not the file names
+- **Restoration target** — what is being cleared, restored, separated, or re-ordered at the routing level
+- **Confidence** — `strong`, `provisional`, or `low`
+- **Decisive missing differentiator** — the single signal that would collapse remaining ambiguity
+- **Source type / weight** — optional; use when unlike materials are joined or when a lighter source is used only for sequencing or illustration rather than for a doctrinal claim
+- **Restoration source** — optional; use when the positive picture is drawn from a clearly anchored higher-weight source
+
+## Compound notation
+
+Multiple active codes on a single axis are written with a pipe separator:
+
+- **Noetic structure:** `NS-X | NS-Y` — the first code sets intervention order
+- **Concealment mode:** `<mode-A> | <mode-B>` — both modes are genuinely co-present
+- **Deformation:** `<primary> | <secondary>` — sequenced outside-in; primary governs the first move
+
+When multiple axes carry compound codes simultaneously — for example, `NS-8` with `hawa | shubha` and `irad | istikbar` — prefer to reduce to the primary on each axis before routing. If reduction cannot be achieved without forcing a premature read, route through `mixed-case-handling.md`.
+
+## Worked examples
+
+<AccordionGroup>
+  <Accordion title="Example 1 — NS-1 Naturalist, truth-seeking">
+    An analytically inclined atheist frames the question as evidential — "there is no evidence" — and engages in good faith. No obvious affective charge; no authority-wound; no identity performance visible.
+
+    ```text
+    NS: NS-1    DO-orient: truth-seek    Concealment: —    Deformation: i'tiqadat-mawrutha    Strength: strong    Next: V2 (name the framework as historically contingent)
+    ```
+
+    **Reasoning:** The NS code is clear; orientation is `truth-seek` so the full apparatus applies; no concealment mode is active — the inherited framework (iʿtiqādāt mawrūtha) is not concealment, it is what the interlocutor holds; the deformation is framework-level inheritance; the matched module is V2 (reconstituting the conception of reason), which loosens the filter before any evidential content is supplied. E1 would misfire here — it would feed channels into a framework that pre-filters them.
+  </Accordion>
+
+  <Accordion title="Example 2 — NS-3 Deconverted, identity-performance register">
+    The interlocutor presents a deconversion story prominently in every exchange, responds to intellectual content by narrating their departure from faith, and exhibits strong affective resistance to any position that would complicate the narrative.
+
+    ```text
+    NS: NS-3    DO-orient: identity-perf    Concealment: istikbar    Deformation: hawa | zann    Strength: strong    Next: Name the register first (V1 pastoral note); defer M3; do not supply more intellectual content
+    ```
+
+    **Reasoning:** The NS code is clear; DO-orient is `identity-perf` because the deconversion narrative is functioning as self-presentation; concealment is `istikbar` (obstinacy — acknowledgment of structural points without movement toward them); deformation is `hawa` (hawā — will dug in) with `zann` (ẓann — absorbed skeptical conclusions as default). Matched doctrinal content (M3) exists but is register-held — it would be consumed as more material for the identity to organize against. The next step is to name the register, not deploy content. V11 applies only if and when the subject recognizes the taqlīd-structure and is willing to transition.
+  </Accordion>
+
+  <Accordion title="Example 3 — NS-6 Kalāmic Evidentialist, truth-seeking">
+    A classically trained student raises: "How can I hold ʿaqīdah (firm doctrinal judgment) as knowledge without naẓar (inferential proof)? Doesn't taqlīd (imitation without inquiry) fail to rise to the level of ʿilm (knowledge)?"
+
+    ```text
+    NS: NS-6    DO-orient: truth-seek    Concealment: —    Deformation: i'tiqadat-mawrutha    Strength: strong    Next: kalamic-interlocutor.md to locate hard Muʿtazilī / Ashʿarī / Māturīdī position; then V2 on the evidentialist restriction
+    ```
+
+    **Reasoning:** The markers are clear — dalīl demand (demand for proof), wujūb al-naẓar (obligation of inferential proof), taqlīd treated as non-knowledge; `truth-seek` applies; no concealment; the deformation is the inherited kalāmic restriction framed as reason itself (iʿtiqādāt mawrūtha). The next step is to locate which school's framing is operative before deploying V2, because the intervention differs across positions.
+  </Accordion>
+
+  <Accordion title="Example 4 — NS-8 Muslim-Internal Crisis, compound case">
+    A practicing Muslim raises simultaneously: a hadith they find morally troubling, concern about a scholar's public failure, and a Twitter thread about Qurʾānic manuscript variants. Affect is anxious; the register is internal, not external debate.
+
+    ```text
+    NS: NS-8    DO-orient: mixed (truth-seek + destabilization)    Concealment: —    RT: RT-4 (on the textual surface)    Deformation: compound — shubha covering hawa (on the hadith) + i'tiqadat-mawrutha (on the modern moral frame)    Strength: provisional    Next: P6 / mixed-case-handling — pastoral first; disaggregate; matched sub-move per component
+    ```
+
+    **Reasoning:** NS-8 is the compound noetic structure for Muslim-internal crisis. DO-orient is `mixed` because the subject is genuinely truth-seeking and simultaneously destabilized. RT-4 applies on the text-history axis because the subject is a destabilized believer. The deformation is compound and must be disaggregated: shubhah (genuine intellectual obstruction) alone would mis-route; the hawā (entrenched bias) on the hadith and the iʿtiqādāt mawrūtha (inherited framework) on the moral framing require separate treatment. The matched next step is pastoral, not doctrinal — the modules exist for each component but cannot be deployed simultaneously without increasing the destabilization.
+  </Accordion>
+
+  <Accordion title="Example 5 — NS-9 Historical-Critical Skeptic, truth-seeking">
+    An academic non-Muslim with training in NT text-criticism raises manuscript claims about early Qurʾānic codices, framing the question as methodologically neutral.
+
+    ```text
+    NS: NS-9    DO-orient: truth-seek    Concealment: —    RT: RT-1 (surface) — but RT-2 may emerge as the authority claim surfaces    Deformation: i'tiqadat-mawrutha (the imported framework treated as neutral method)    Strength: strong    Next: V2 on the imported framework (name NT conditions that are not analogous); then V10 (separate artifact from authenticated transmission); then matched RT module
+    ```
+
+    **Reasoning:** The interlocutor is genuinely truth-seeking; the framework is the problem, not the person. The deformation is iʿtiqādāt mawrūtha applied to method — the NT text-critical framework imported as if it were neutral procedure. Direct RT-1 engagement without first clearing the framework would confirm the framework's applicability; the interlocutor would evaluate the response through the NT-conditioned standard. V2 on the method precedes everything else on the doctrinal axis.
+  </Accordion>
+
+  <Accordion title="Example 6 — Iʿrāḍ in a low-signal encounter">
+    An acquaintance, on hearing a religious question posed in passing, immediately changes the subject, invokes busyness, marks the matter as "not for them," and declines to look. There is no vigor of refusal, no argued position — only a quiet withholding of attention.
+
+    ```text
+    NS: NS-?    DO-orient: mixed (surface truth-neutral, minority autotelic)    Concealment: irad    Deformation: provisional — likely gharad or ada in the background; not yet decidable    Strength: low    Next: invitational register; leave one honest question alive; character-as-evidence; no doctrinal module
+    ```
+
+    **Reasoning:** The subject has not engaged the matter enough to be triaged on deformation — the turning-away (iʿrāḍ) is prior to any assertion the deformation axis could read. Under juḥūd (culpable denial) the move would be to name the barrier; under iʿrāḍ the barrier has not formed yet, and naming it would harden the turning-away into something more defined. The register-hold is on the concealment axis. If the matter later presses and is denied, the mode shifts to juḥūd and the register shifts with it.
+  </Accordion>
+</AccordionGroup>
+
+## When to emit vs. when to omit the [Case State] block
+
+Emit the `[Case State]` block when:
+
+- The response requires routing legibility — mixed reads, provisional confidence, or multiple competing modules
+- The case-state will affect a follow-up exchange (another party needs to pick up the routing state)
+- The discourse orientation or concealment mode gates access to the content module
+- The read is low-confidence or underdetermined and the missing differentiator needs to be named explicitly
+
+Omit the `[Case State]` block when:
+
+- The task is a narrow factual sub-answer with no case classification needed
+- The routing is unambiguous and the response needs no metadiscursive scaffolding
+- Adding the block would crowd out the restorative content that is the actual destination
+
+Similarly, omit the `[Source Basis]` companion block when every material claim is directly grounded in a single loaded file and no source-status marking is needed. Never fill empty marker slots performatively — omit lines rather than write blank or placeholder entries.
+
+<Note>
+Keep the surfaced state as short as possible while still making the next move governable. The case-state block is not a transparency performance — it is a governance instrument. Surface only the fields that improve legibility or trust, and stop there.
+</Note>
+
+## The concealment × orientation routing matrix
+
+Concealment mode and DO-orient compose orthogonally. The matrix names which register the case belongs to before the doctrinal module is loaded. The matched-module choice from the NS + deformation axis is almost always correct at the level of *content*; the matrix answers whether the content is deployable *now* or waits on a register shift.
+
+| Concealment \\ DO-orient | `truth-seek` | `identity-perf` | `autotelic` | `zann-mode` | `mixed` |
+|--------------------------|-------------|-----------------|-------------|-------------|---------|
+| — (concealment clear) | Full apparatus. Load matched module. | Name the register first; doctrinal module waits on register shift. | Do not feed; leave one question live; do not mistake for shubhah. | Press one specific claim at a time; suspend larger moves. | Lead with the predominant orientation; note the minority channel. |
+| `irad` | Invitational register. Do not dump argument. Name the aversion; leave one honest question alive; character-as-evidence. Matched module held pending attention being given. | Iʿrāḍ compounded by identity performance hardens under argument. Relational only; no doctrinal module. | Expected compound — autotelic surface often rests on iʿrāḍ underneath. Do not feed. | Do not press claims; the matter has not been allowed to press. Invitation first. | Iʿrāḍ most commonly appears in mixed cases; re-enter after attention stabilizes. |
+| `juhud` | Argument will not land. Character-as-evidence. Name the barrier (not argue past it). Doctrinal module waits. Maieutic (P4) if a seam of inner recognition is visible. | Double register-hold. Neither argument nor position-shift is available. Relational register only. | Very rare combination; usually a misread of juḥūd — often the case is actually iʿrāḍ or istikbār. Re-run V1. | Press one specific claim; do not supply argument that will be refused. | Treat as predominantly juḥūd unless genuine inquiry surfaces. |
+| `inkar` | Maieutic (P4) + R2. The recognition is present; do not argue. | Identity-perf compounds the denial; pastoral register indefinite hold. | Very rare; re-run V1. | Do not press; ẓann-mode absorbs without landing. | Maieutic wins in this register more often than argument. |
+| `istikbar` | Relational + spiritual. Pride-structure is the barrier. More argument deepens it. | Compound that yields only to long relational investment. Doctrinal modules waste. | Treat as istikbār — the autotelic surface is usually a disguise for pride. | Rare. | Relational first in all sub-cases. |
+| `nifaq` | Already-believing procedure (P5). Questions requiring inhabited belief. | Nifāq + identity-perf is common; P5 with caution about what the performance is for. | Stop supplying material the performance consumes. | Very common compound; press one specific claim and require it be inhabited. | The most unstable register; re-assess frequently. |
+
+When a register-hold rule applies, include in the case-state line:
+
+```text
+Register-hold: <name of the axis gating access>    Deployable on shift to: <what would release the hold>
+```
+
+The diagonal-like top row (concealment clear) is the only row where the full apparatus is deployable without register-shift concerns. Any non-clear concealment with `truth-seek` DO-orient means the content is right but the register gates access — the matched doctrinal module is held, not discarded. Any concealment with non-`truth-seek` DO-orient means both axes gate access; the matrix cell names which gate to address first.

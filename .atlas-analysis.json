@@ -1,0 +1,117 @@
+{
+  "projectType": "general",
+  "projectName": "daee-epistemics",
+  "projectDescription": "A modular LLM skill providing a cognitive-security framework for classifying discourse, diagnosing epistemic deformations, and routing theological and philosophical engagements through structured tactics, techniques, procedures, and case modules grounded in sound reason and the prophetic tradition.",
+  "theme": "sequoia",
+  "primaryColor": "#dc7454",
+  "lightColor": "#e4a48c",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Framework",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "introduction",
+              "core-thesis",
+              "epistemological-standpoint",
+              "installation"
+            ]
+          },
+          {
+            "group": "Diagnostic Protocol",
+            "pages": [
+              "diagnostics/overview",
+              "diagnostics/noetic-structures",
+              "diagnostics/seven-deformations",
+              "diagnostics/modes-of-concealment",
+              "diagnostics/discourse-orientation"
+            ]
+          },
+          {
+            "group": "Governance",
+            "pages": [
+              "governance/case-state-schema",
+              "governance/mixed-case-handling",
+              "governance/inference-boundary",
+              "governance/anti-patterns"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Reference",
+        "groups": [
+          {
+            "group": "Techniques",
+            "pages": [
+              "techniques/overview",
+              "techniques/v1-diagnostic",
+              "techniques/v2-v5-framework-clearing",
+              "techniques/v6-v12-specialized"
+            ]
+          },
+          {
+            "group": "Tactics",
+            "pages": [
+              "tactics/overview",
+              "tactics/evidence-register",
+              "tactics/deformation-register",
+              "tactics/meta-register"
+            ]
+          },
+          {
+            "group": "Procedures",
+            "pages": [
+              "procedures/overview",
+              "procedures/p1-p4-restoration",
+              "procedures/p5-p7-specialized"
+            ]
+          },
+          {
+            "group": "Case Library",
+            "pages": [
+              "case-library/noetic-profiles",
+              "case-library/doctrinal-objections",
+              "case-library/revelation-transmission"
+            ]
+          },
+          {
+            "group": "Terminology",
+            "pages": [
+              "terminology"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "V1 diagnostic entry gate for classifying noetic structure, deformations, concealment modes, and discourse orientation before any response",
+    "Nine noetic structure profiles (NS-1 through NS-9) covering the full range of interlocutor epistemic types",
+    "Seven deformation taxonomy (iʿtiqādāt mawrūtha, hawā, ẓann, taqlīd, ʿāda, gharaḍ, shubhah) for identifying upstream epistemic compromise",
+    "Five concealment modes (iʿrāḍ, juḥūd, inkār, istikbār, nifāq) governing register selection before argument",
+    "Twenty-five tactics across four registers (E, F, R, M) for live objection patterns",
+    "Twelve techniques (V1–V12) as reusable diagnostic and restorative methods",
+    "Seven procedures (P1–P7) as ordered multi-stage workflows for recurring engagement classes",
+    "Thirteen doctrinal objection families (DO-1–DO-13) including Christian extensions",
+    "Four revelation-transmission case families (RT-1–RT-4) with V10 as the mandatory pre-router",
+    "Operational governance layer: case-state schema, inference-boundary legend, mixed-case rules, and anti-pattern checks"
+  ],
+  "publicApiSurface": [
+    "SKILL.md — governing protocol, routing logic, and activation conditions",
+    "V1 — diagnostic entry gate (references/techniques/V1-diagnostic.md)",
+    "NS-1 through NS-9 — noetic structure profiles (references/case-library/noetic-profiles.md)",
+    "DO-1 through DO-13 — doctrinal objection families (references/case-library/do-core.md, do-second-loop.md, do-christian-extensions.md)",
+    "RT-1 through RT-4 — revelation-transmission cases (references/case-library/revelation-transmission.md)",
+    "V2–V12 — techniques subfolder (references/techniques/)",
+    "E1–E4, F1–F3, R1–R3, M1–M9 — tactics subfolder (references/tactics/)",
+    "P1–P7 — procedures subfolder (references/procedures/)",
+    "references/diagnostics/ — full diagnostic subsystem including noetic-reading-checklist, seven-deformations, modes-of-concealment, discourse-orientation",
+    "references/terminology.md — Arabic and technical vocabulary glossary",
+    "references/sound-reason-epistemology.md — full theoretical account",
+    "references/module-codes.md — canonical code reference across all nine axes"
+  ]
+}

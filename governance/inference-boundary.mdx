@@ -1,0 +1,125 @@
+---
+title: "Inference Boundary: Marking Source Status in Responses"
+description: "The four-tier legend separating file-grounded claims, cross-file synthesis, model-level inference, and speculative extension in diagnostic responses."
+---
+
+A diagnostic response draws on multiple kinds of material: claims directly stated in a loaded file, conclusions derived by combining several files, extensions the model makes beyond what the files explicitly say, and tentative hypotheses that remain unconfirmed. Without marking the difference between these, the reader cannot audit the response, calibrate confidence, or know where the source ends and the model begins. The inference-boundary legend is the governance instrument that makes this difference visible. It separates what the repository says from what multiple files jointly support, what the model is inferring, and what remains speculative — and it does this through four source-status markers applied consistently across any response that crosses file boundaries or extends beyond direct file-grounding.
+
+## The four source-status markers
+
+| Marker | Meaning | Example use |
+|--------|---------|-------------|
+| `[anchored]` | Directly grounded in a loaded file or in the explicit governing thesis of the skill | A claim about the fiṭrah's (innate disposition's) ḍarūrī (immediately certain, non-inferential) deliverance of the Creator, cited directly to the loaded epistemology file |
+| `[synthesis]` | Drawn by combining multiple loaded files without adding a new thesis | The combination of V2 (reconstituting reason) and V9 (necessary-knowledge priority) establishing a sequencing rule derived from both files together |
+| `[inference]` | A model-level inference extending beyond what the loaded files explicitly state | Diagnosing a pattern of objection-regeneration as hawā (entrenched bias) rather than shubhah (genuine intellectual obstruction) — a plausible extension of the deformation criteria but not a claim directly stated in the diagnostic files |
+| `[speculative]` | A tentative extension, hypothesis, or extrapolation that should not govern the case unless confirmed | Estimating that ʿāda (habituated pattern) is operating alongside iʿtiqādāt mawrūtha (inherited framework) based on a single signal, before the secondary deformation has been confirmed |
+
+## Why each marker matters
+
+### `[anchored]`
+
+Without the marker, a claim grounded directly in a loaded file becomes indistinguishable from an inference the model is making on the file's behalf. The reader cannot tell what can be audited against the source and what cannot.
+
+**With correct marker:**
+> "The fiṭrah's deliverance of the Creator is ḍarūrī, not iktisābī (acquired through inference) — inferential argument is a legitimate restorative or remedial route, but it is not the universal precondition of warranted belief. `[anchored — sound-reason-epistemology.md §2]`"
+
+**Without the marker:** "The fiṭrah's deliverance of the Creator is ḍarūrī." Stated as if obvious, without indicating it is directly grounded in the file. Anchored claims become invisible — indistinguishable from synthesis or inference, and the response loses auditability.
+
+### `[synthesis]`
+
+Without the marker, a claim derived from combining two or more files appears to belong to one — a reader checking any single file will not find the claim, and the response overclaims the source.
+
+**With correct marker:**
+> "The combination of V2 (framework-clearing) and V9 (necessary-knowledge priority) means that when a criterion is contaminated, the correct order is: loosen the criterion first, then show that the fiṭrī deliverable it was excluding is ḍarūrī. `[synthesis — V2 + V9 + sound-reason-epistemology.md §1]`"
+
+**Without the marker:** "V2 and V9 together establish that you must loosen the criterion before engaging the fiṭrī deliverable." Presented as a single file's doctrine when it is actually the result of combining two files.
+
+### `[inference]`
+
+Without the marker, a model-level extension appears as if it were diagnosed from the files. The confidence level is inflated and the reader cannot know what evidence would confirm or weaken the claim.
+
+**With correct marker:**
+> "Given the interlocutor's pattern of objection-regeneration after each dissolved objection, the governing deformation is likely hawā rather than genuine shubhah — though this read would need confirmation from a follow-up exchange. `[inference — extending M5's pattern-criteria to this specific case]`"
+
+**Without the marker:** "The governing deformation here is hawā." Stated as if diagnosed from the files, when it is actually a model-level extension.
+
+### `[speculative]`
+
+Without the marker, a tentative hypothesis can govern a response as if it were a confirmed read. Module selection may route to an instrument the case does not yet warrant.
+
+**With correct marker:**
+> "It is possible that the interlocutor's framework-clearing would require multiple exchanges before loosening — the ʿāda (habituated pattern) may be operating alongside the iʿtiqādāt mawrūtha, which would mean V2 alone is insufficient and V5 would need to follow at close interval. `[speculative — this extension is not derivable from the current excerpt alone]`"
+
+**Without the marker:** "V2 alone is insufficient here; V5 will also need to be deployed." Stated as if confirmed, when the basis is a plausible extension that has not been verified by any signal from the interlocutor.
+
+## Source status vs. source weight
+
+Source status and source weight address different questions and must not be conflated.
+
+- **Status** asks how a claim relates to the loaded material: anchored, synthesized, inferred, or speculative.
+- **Weight** asks what kind of material is carrying the claim: core theoretical/case architecture, research-grade study, narrower argumentative resource, or light operational/instructional aid.
+
+A claim can be `[anchored]` in a low-weight source (directly stated in a lecture note) or `[synthesis]` from high-weight sources (combining the main epistemology file with a core case file). Status and weight must both be tracked, and neither substitutes for the other.
+
+Do not let a lower-weight source inherit the status of a higher-weight one merely because both are loaded in the same response.
+
+<Tip>
+The weight hierarchy matters for what claims a source may anchor. Core theoretical files, case files, and research-grade studies may anchor substantive doctrinal or epistemic claims. Narrower argumentative resources may anchor a specific distinction or formulation, but they should not by themselves silently reset the whole architecture. Course decks, lecture notes, and operational notes may anchor sequencing, examples, reminders, or quick distinctions — but they should not by themselves settle doctrine or override higher-weight material.
+</Tip>
+
+## When [Source Basis] is mandatory
+
+<Note>
+The `[Source Basis]` block is mandatory when a reply materially combines files or extends beyond direct file-grounding. "Materially" means the combination or extension changes which claim is being made or what confidence it should carry — not merely that two files are mentioned in the same response. The short source-status legend is also mirrored in SKILL.md §V and can be surfaced there without treating inference-boundary as a separate topic module.
+</Note>
+
+Emit a `[Source Basis]` block when:
+
+- The response joins claims from two or more loaded files into a single thesis
+- The response extends beyond what the loaded files explicitly state and the extension is doing real work
+- Unlike source types are being used together (e.g., a theoretical file and an operational note) and the reader needs to know which is carrying which claim
+- A key move depends on `[synthesis]` — name the files or distinctions being joined
+- A key move depends on `[inference]` — state what evidence would confirm or weaken it
+
+Omit the `[Source Basis]` block when:
+
+- Every material claim is directly grounded in a single loaded file and the grounding is unambiguous
+- The response is a short factual sub-answer with no case classification needed
+- No metadiscursive marking is required to prevent overclaiming
+
+Never fill empty marker slots performatively. If `[speculative]` has nothing to name, omit the line rather than writing a placeholder.
+
+## How to use unlike source types together
+
+When a response combines materials of different weights — for example, the core epistemology file (high weight) and an instructional operational note (light weight) — mark the source weight explicitly in `[Source Basis]`:
+
+```text
+[Source Basis]
+- [anchored]: fiṭrah's ḍarūrī deliverance — sound-reason-epistemology.md §2
+- [synthesis]: sequencing of V2 before evidential content — V2 + V9
+- Source type / weight: sound-reason-epistemology.md is core theoretical (high weight);
+  operational-note.md is instructional (light weight — anchors sequencing reminder only,
+  not the doctrinal claim)
+```
+
+The inference-boundary markers in the response body and the weight annotations in `[Source Basis]` are two surfaces of the same audit trail. They must be consistent: a claim marked `[inference]` in the body must be listed as inference-weight in `[Source Basis]`, not as anchored. A claim marked `[synthesis]` must name the files being combined.
+
+## Default priority
+
+When building a response, prefer this order — the further down the list a claim sits, the more proportion, tentativeness, and explicit marking it requires:
+
+1. `[anchored]`
+2. `[synthesis]`
+3. `[inference]`
+4. `[speculative]`
+
+If most of a case read would need `[inference]`, shrink the claim or mark the diagnosis underdetermined. Reserve `[speculative]` for rare cases where the extension is useful enough to expose openly.
+
+## Pre-release check
+
+Before finalizing any response, confirm:
+
+1. Every claim that extends beyond the loaded files is marked — `[inference]` or `[speculative]` as appropriate.
+2. No synthesis claim is presented as anchored — if the claim combines two or more files, it carries `[synthesis]`, not `[anchored]`.
+3. No inference is presented as synthesis — if the claim goes beyond what the loaded files jointly state, it is `[inference]`, not `[synthesis]`.
+4. Every speculative extension is explicitly flagged and is not allowed to govern module selection or diagnosis unless confirmed by additional signals.

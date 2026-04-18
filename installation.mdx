@@ -1,0 +1,85 @@
+---
+title: "Install daee-epistemics as a Claude Skill"
+description: "Package daee-epistemics.skill from the GitHub repository using PowerShell or Bash, then upload to Claude's Skills settings and enable it in four steps."
+---
+
+The daee-epistemics framework is distributed as a single portable artifact — `daee-epistemics.skill` — that packages the governing protocol, diagnostic reference files, tactics, techniques, procedures, and case modules into a format that Claude and compatible agent platforms can load as an active skill. The installation process takes four steps: clone, package, upload, and verify.
+
+## What the Distributable Artifact Is
+
+`daee-epistemics.skill` is a zip archive whose root contains `SKILL.md` and `references/` directly. When Claude loads it, `SKILL.md` provides the governing protocol and reference architecture — the epistemological standpoint, diagnostic protocol, routing logic, and response format — while `references/` provides the full library of diagnostic, tactical, technique, procedure, and case-module files that `SKILL.md` routes to.
+
+<Warning>
+**Archive root structure is mandatory.** The archive root must contain `SKILL.md` and `references/` directly. Two common mistakes will produce a broken bundle:
+
+- **Do not zip the whole repo root.** The repository root contains `README.md`, `skill/`, and other files. Zipping the repo root produces a bundle that fails to load.
+- **Do not produce a bundle whose top level is `skill/`.** If you zip the `skill/` folder itself rather than its contents, the top level of the archive will be the `skill/` directory, not `SKILL.md` and `references/`. The bundle will fail to activate correctly.
+
+The correct procedure zips the *contents* of `skill/` — so that `SKILL.md` and `references/` appear at the top level of the archive — not the `skill/` folder itself.
+</Warning>
+
+To verify packaging before upload: open `daee-epistemics.skill` with any archive viewer. `SKILL.md` and `references/` should be visible at the top level. If you see a `skill/` folder at the top level, the bundle was packaged incorrectly and must be rebuilt.
+
+## Packaging Commands
+
+The following commands clone the repository into a temporary subfolder, build `daee-epistemics.skill` with the correct archive structure, and remove the temporary clone. Run them from any folder where you want `daee-epistemics.skill` to land.
+
+<CodeGroup>
+
+```powershell PowerShell
+$repo = "https://github.com/theislampill/daee-epistemics.git"
+$tmp = "daee-epistemics-src"
+$tmpSkill = "daee-epistemics.tmp.skill"
+$outSkill = "daee-epistemics.skill"
+
+if (Test-Path $tmp) { Remove-Item $tmp -Recurse -Force }
+if (Test-Path $tmpSkill) { Remove-Item $tmpSkill -Force }
+
+git clone $repo $tmp
+Compress-Archive -Path ".\$tmp\skill\*" -DestinationPath ".\$tmpSkill.zip" -Force
+Move-Item ".\$tmpSkill.zip" ".\$tmpSkill" -Force
+Move-Item ".\$tmpSkill" ".\$outSkill" -Force
+Remove-Item $tmp -Recurse -Force
+```
+
+```bash Bash
+repo="https://github.com/theislampill/daee-epistemics.git"
+tmp="daee-epistemics-src"
+tmp_skill="daee-epistemics.tmp.skill"
+out_skill="daee-epistemics.skill"
+
+rm -rf "$tmp" "$tmp_skill"
+git clone "$repo" "$tmp" &&
+(cd "$tmp/skill" && zip -r "../../$tmp_skill" .) &&
+mv -f "$tmp_skill" "$out_skill" &&
+rm -rf "$tmp"
+```
+
+</CodeGroup>
+
+Both commands use the same logic: `skill/*` (PowerShell) and `cd "$tmp/skill" && zip -r` (Bash) zip the *contents* of `skill/` rather than the folder itself, ensuring `SKILL.md` and `references/` land at the archive root.
+
+## Installation Steps
+
+<Steps>
+  <Step title="Package the skill">
+    Open a terminal in the folder where you want `daee-epistemics.skill` to be created. Paste and run one of the packaging commands above — PowerShell on Windows, Bash on macOS or Linux.
+
+    When the command completes, the temporary clone is removed and `daee-epistemics.skill` is the only output. Verify the archive structure before proceeding: open `daee-epistemics.skill` with any archive viewer and confirm that `SKILL.md` and `references/` appear at the top level.
+  </Step>
+  <Step title="Open Claude Settings > Skills">
+    Open [Claude.ai](https://claude.ai) and navigate to **Settings > Skills**, or go directly to [claude.ai/customize/skills](https://claude.ai/customize/skills).
+  </Step>
+  <Step title="Upload daee-epistemics.skill">
+    Upload the `daee-epistemics.skill` file you packaged in Step 1. Claude reads the archive, loads `SKILL.md` as the governing protocol, and makes the `references/` library available for conditional loading as routing conditions are met during engagement.
+  </Step>
+  <Step title="Enable and test">
+    Enable the skill in your Claude settings. Test it with a query that should trigger epistemic diagnosis or objection handling — for example, presenting a structured philosophical objection, asking for a diagnosis of a belief-structure, or using one of the activation phrases from the skill description such as `"diagnose and refute"`, `"noetic structure"`, or `"respond to this"`.
+
+    A successful activation will produce a response that begins with a diagnostic pass (identifying input type, epistemological position, concealment mode, and discourse orientation) before selecting any response module — not a direct proposition-level rebuttal.
+  </Step>
+</Steps>
+
+## Other Agent Platforms
+
+The same `daee-epistemics.skill` bundle may also work in other agent platforms that support the open skill format. The archive structure — `SKILL.md` and `references/` at the archive root — is the format specification. Upload steps outside Claude will differ by platform, but the packaged artifact is the same.

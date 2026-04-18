@@ -1,0 +1,208 @@
+---
+title: "Mixed Case Handling: Underdetermined and Compound Reads"
+description: "Rules for competing diagnostic reads, thin evidence bases, and underdetermined cases — preventing confident misreads that route against the wrong register."
+---
+
+When a case presents multiple competing signals — an affect-laden register alongside an intellectual objection, an authority-wound beneath a textual claim, an identity-performance surface over a genuine question — the diagnostic machinery must not be forced into a single clean read before the decisive differentiator has appeared. Mixed-case handling is the governance layer that prevents this. Its purpose is not to make the case more complex; it is to prevent the specific failure of routing confident content to the wrong register, treating a grief-primary case as a seminar problem, or deploying argument into a space where it will be consumed as resistance-material rather than received as evidence.
+
+<Warning>
+The central risk that mixed-case handling exists to prevent is the **confident misread**: a strong-confidence read applied to the wrong axis, which then loads content modules and deploys arguments addressed to a register that was never live. A confident misread does not merely fail to help — it often hardens the barrier it was trying to clear. Forcing a single read before the decisive differentiator is available is the mechanism that produces this failure.
+</Warning>
+
+## Strength-of-read taxonomy
+
+The read strength is not a confidence score about whether the overall response is good — it is a measure of how many independent indicators converge across the diagnostic axes.
+
+- **Strong** — multiple indicators converge across noetic structure, deformation, and discourse behavior. The NS code, the deformation, and the discourse orientation all point the same direction with independent signals.
+- **Provisional** — the read is plausible but still depends on partial signals. One or two axes are clear; the third remains open or ambiguous.
+- **Low-confidence** — only a thin surface objection is available; orientation, concealment mode, or motive remain substantially open.
+
+Mark confidence honestly. Do not upgrade `provisional` to `strong` because the response feels well-structured. If the read is provisional, the `[Case State]` block should say so, and the `Decisive missing differentiator` field should name what would change the read.
+
+## The mixed-case rule
+
+Choose one primary read only if it clearly governs intervention order. When two reads would change the module choice or the intervention sequence in different ways — even after the first upstream check — carry both as live possibilities rather than forcing resolution.
+
+The test is not "which read do I find more plausible?" but "which read governs what I do next?" If the same first move is safe across both candidate reads, proceed on the provisional primary and name the secondary as a live alternative. If the two reads would require different first moves, do not proceed on either until the differentiator appears.
+
+Keep live alternatives short: at most two. A full inventory of possible reads is not a mixed-case state — it is a failure to triage.
+
+## The insufficient-basis rule
+
+Do not declare a settled read of discourse orientation (DO-orient), concealment mode, or motive when:
+
+- The input is a single sentence or slogan
+- The user has provided a topic but not their actual reasoning
+- The case could equally fit grief-register, criterion-protest, or identity-performance
+- The only evidence for a hidden motive is the model's intuition
+
+In these cases, give the smallest matched response: answer the established claim-type, mark the diagnosis as provisional or low-confidence, and state what would change the read. Do not launder inference into diagnosis.
+
+## The no-premature-collapse rule
+
+When two reads are genuinely live, hold the pair rather than forcing a single read. The `[Case State]` block permits `NS-X | NS-Y` on the noetic structure axis, `<mode-A> | <mode-B>` on the concealment axis, and `<primary> | <secondary>` on the deformation axis precisely so that parallel candidate readings are preserved until a differentiator arrives.
+
+Forcing collapse before the differentiator is available produces a confident misread; the module then loads against the wrong register and the response fails to land.
+
+## The decisive differentiator
+
+Name what would collapse the ambiguity. The `Decisive missing differentiator` field in the `[Case State]` block should state the single signal that, if it appeared, would resolve which read governs. This is not a wish list — it is a specific next signal:
+
+- "Whether the interlocutor distinguishes their institutional grievance from the textual question itself"
+- "Whether affect-laden language shifts to propositional form after acknowledgment"
+- "Whether the criterion is treated as contestable when named explicitly"
+
+Naming the differentiator keeps the response proportioned to what is actually established and tells the reader what to watch for in the next exchange.
+
+## Mixed-case evaluation sequence
+
+<Steps>
+  <Step title="Check whether a single read governs intervention order">
+    Ask: if I proceed on this read and it is wrong, does the first move harm the other live possibility or merely waste time? If the first move is safe across both candidates, proceed on the provisional primary.
+  </Step>
+  <Step title="Test each candidate against the upstream-barrier check">
+    Before engaging any content-level module, confirm that no upstream barrier — grief, vested interest (gharaḍ), identity-performance, or register mismatch — is governing the case. Sequence from upstream barrier to downstream content. Do not answer a downstream objection while an upstream filter still governs.
+  </Step>
+  <Step title="Select the smallest subset that serves both live readings">
+    In distributed cases where two reads change module choice in different ways, choose the smallest module subset that addresses what both readings have in common. State which differentiator would collapse the case back to a single primary read.
+  </Step>
+  <Step title="Set the case-state block to reflect the mixed state">
+    Set `Read status` to `underdetermined` when no single read governs intervention order, or to `distributed` when two live reads still change module choice after the first upstream check. Keep `Case family` at the smallest established level. List unresolved alternatives in `Live alternatives`. Mark confidence honestly. Name the decisive missing differentiator.
+  </Step>
+  <Step title="Reassess only on genuine new signal">
+    Reassess when a move clears an upstream barrier and exposes a new downstream issue, when the interlocutor shifts register, or when a secondary reading becomes operationally decisive. Do not recurse merely because more modules are available or because the first move was not theatrically decisive.
+  </Step>
+</Steps>
+
+## When to route through mixed-case handling
+
+Route through mixed-case handling when:
+
+- Multiple diagnostic reads compete and at least one would change the first module deployed
+- The evidence base is thin — single sentence, slogan, topic without reasoning
+- The case could equally fit grief, criterion-protest, or identity-performance
+- Two deformation families co-occur and require compound sequencing
+
+Route directly to the primary read when:
+
+- A clean dominant read is well established across multiple convergent signals
+- The primary read governs intervention order and the alternatives only affect tone or follow-through
+- The first move is safe across all live candidates
+
+## Compound case sequencing playbooks
+
+These playbooks compile mandatory routing logic for cases where two deformation families co-occur. They enforce the outside-in sequencing rule: address the primary deformation before engaging the secondary content.
+
+<AccordionGroup>
+  <Accordion title="Grief + Shubhah compound">
+    **Dominant read:** grief-primary, not shubhah (genuine intellectual obstruction).
+
+    **Intervention order:**
+    1. Acknowledge the grief register explicitly — do not name it as a module in output; respond to the affective dimension as it presents.
+    2. Do not deploy intellectual content until the relational register is established.
+    3. Only when emotional pressure visibly recedes, assess whether genuine shubhah is still operative.
+
+    **Reassessment trigger:** Interlocutor shifts from affect-laden language to propositional form, or explicitly requests intellectual engagement.
+
+    **Stopping condition:** If grief reasserts after intellectual content is offered, return to grief register immediately; do not continue argument.
+
+    **Pass:** grief acknowledged → relational register established → shubhah addressed only if still live.
+
+    **Fail:** shubhah immediately addressed → grief treated as decoration on an intellectual question.
+  </Accordion>
+
+  <Accordion title="Authority-fatigue + textual pressure">
+    **Dominant read:** authority-fatigue is the primary deformation (hawā toward exit from obligation); textual pressure is the presented shubhah.
+
+    **Intervention order:**
+    1. Identify whether the textual claim is genuinely the source of the doubt, or whether the authority failure came first and the textual claim is the current rationalization.
+    2. If authority-fatigue is primary, do not engage the textual argument — engaging it deepens the rationalization layer.
+    3. Address the authority-wound first.
+    4. Only after the wound is acknowledged, assess whether the textual claim still needs engagement.
+
+    **Reassessment trigger:** Interlocutor distinguishes between their institutional grievance and the textual question itself.
+
+    **Stopping condition:** If the interlocutor collapses back into the authority grievance whenever textual content is offered, the wound is still primary.
+
+    **Pass:** authority-fatigue named and addressed → textual shubhah engaged only when genuinely operative.
+
+    **Fail:** textual counter-arguments deployed into a space where the authority-wound is the governing barrier.
+  </Accordion>
+
+  <Accordion title="Identity-cost + historical criticism">
+    **Dominant read:** identity-performance, not truth-seeking discourse; the historical-criticism content is serving a post-hoc rationalization function.
+
+    **Intervention order:**
+    1. Determine whether the discourse orientation is identity-performance — if historical criticism appears after the interlocutor has already emotionally or socially committed to a departure, treat as identity-performance.
+    2. Do not feed the rationalization.
+    3. Name the distinction between the intellectual and social layers explicitly if the interlocutor appears truth-oriented underneath.
+
+    **Reassessment trigger:** Interlocutor explicitly separates their social/emotional position from the intellectual question, or acknowledges the distinction.
+
+    **Stopping condition:** If every response is absorbed into the identity narrative, the case is identity-performance and argument cannot proceed productively.
+
+    **Pass:** identity layer identified → content withheld from rationalization function → intellectual question engaged only if discourse orientation shifts.
+
+    **Fail:** historical-criticism arguments deployed into a social-identity context where they serve only to reinforce the departure narrative.
+  </Accordion>
+
+  <Accordion title="Inherited-filter + evidential demand">
+    **Dominant read:** iʿtiqādāt mawrūtha (inherited framework), not shubhah; the evidential demand is the expression of the filter, not an independent intellectual problem.
+
+    **Intervention order:**
+    1. Identify the implicit criterion the evidential demand is enforcing — typically: only empirically testable propositions qualify as knowledge.
+    2. Do not satisfy the demand within its own terms — doing so accepts the criterion as valid.
+    3. Apply V2 (reconstituting the conception of reason) to loosen the criterion before any evidential content is supplied.
+    4. Only after framework-clearing, supply the matched evidential content.
+
+    **Reassessment trigger:** Interlocutor's criterion visibly shifts, or they acknowledge the criterion itself as contestable.
+
+    **Stopping condition:** If V2 has been applied cleanly and the criterion is still treated as non-negotiable, the deformation may be hawā (entrenched bias) disguised as intellectual rigor.
+
+    **Pass:** criterion identified → V2 applied → evidential content supplied only after filter is loosened.
+
+    **Fail:** evidential arguments supplied directly into an unreconstituted criterion that pre-filters them all.
+  </Accordion>
+</AccordionGroup>
+
+### How to recognize compound-handling failure
+
+**Correct compound handling looks like:** primary deformation addressed before secondary content; intervention order explicit and sequenced; one axis moved before the next is engaged; stopping conditions honored when reasserted.
+
+**Collapse-to-single-read looks like:** treating the most articulate layer as the only layer; immediately engaging the presented shubhah without checking the deformation axis; supplying argument to a grief-primary or identity-performance case; treating evidential demand as a shubhah rather than a filter.
+
+## The NS-8 compound example
+
+The NS-8 (Muslim-internal crisis) case from the module-codes worked examples illustrates compound handling in practice. When a practicing Muslim raises simultaneously a troubling hadith, a scholar's public failure, and a Twitter thread about manuscript variants, the diagnostic read must not flatten these into a single shubhah:
+
+```text
+NS: NS-8    DO-orient: mixed (truth-seek + destabilization)    Concealment: —
+RT: RT-4 (on the textual surface)
+Deformation: compound — shubha covering hawa (on the hadith) + i'tiqadat-mawrutha (on the modern moral frame)
+Strength: provisional
+Next: P6 / mixed-case-handling — pastoral first; disaggregate; matched sub-move per component
+```
+
+The deformation is compound and must be disaggregated. Shubhah alone would mis-route. The modules exist for each component but cannot be deployed simultaneously without increasing the destabilization. The matched first step is pastoral, not doctrinal.
+
+## Stopping conditions
+
+Stop layering when:
+
+- The next module would only restate the same point in a new register
+- The case is clarified enough for the next live decision even if not every side issue has been answered
+- The basis remains too thin and further layering would simulate confidence
+- Cumulative assembly has reached the convergence point; do not keep adding routes for atmosphere
+
+Escalate to E3 (cumulative case) or V6 (convergence across registers) only when no single upstream blocker still dominates and at least two independent routes add genuinely non-redundant warrant. If one sharp module would still do more work than assembly, do not escalate yet.
+
+## Safe fallback form
+
+When the case is still underdetermined, use the standard case-state schema and make the uncertainty explicit:
+
+- Set `Read status` to `underdetermined` when no single read governs intervention order, or to `distributed` when two live reads still change module choice after the first upstream check
+- Keep `Case family` at the smallest established level and name unresolved alternatives in `Live alternatives`
+- Keep reassessment and convergence requirement tied to the missing differentiator
+- Keep the matched modules to the smallest subset that serves the established read
+- Mark confidence honestly
+- State the next signal that would change the read in `Decisive missing differentiator`

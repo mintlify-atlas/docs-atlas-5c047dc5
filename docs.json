@@ -1,122 +1,103 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mint Starter Kit",
+  "name": "daee-epistemics",
+  "theme": "sequoia",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#dc7454",
+    "light": "#e4a48c"
   },
-  "favicon": "/favicon.svg",
+  "favicon": "https://media.brand.dev/2709326a-3ee9-4d8b-b742-6b46bafd74c5.svg",
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/theislampill/daee-epistemics"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/theislampill/daee-epistemics"
+    }
+  },
   "navigation": {
     "tabs": [
       {
-        "tab": "Guides",
+        "tab": "Framework",
         "groups": [
           {
-            "group": "Getting started",
+            "group": "Overview",
             "pages": [
-              "index",
-              "quickstart",
-              "development"
+              "introduction",
+              "core-thesis",
+              "epistemological-standpoint",
+              "installation"
             ]
           },
           {
-            "group": "Customization",
+            "group": "Diagnostic Protocol",
             "pages": [
-              "essentials/settings",
-              "essentials/navigation"
+              "diagnostics/overview",
+              "diagnostics/noetic-structures",
+              "diagnostics/seven-deformations",
+              "diagnostics/modes-of-concealment",
+              "diagnostics/discourse-orientation"
             ]
           },
           {
-            "group": "Writing content",
+            "group": "Governance",
             "pages": [
-              "essentials/markdown",
-              "essentials/code",
-              "essentials/images",
-              "essentials/reusable-snippets"
-            ]
-          },
-          {
-            "group": "AI tools",
-            "pages": [
-              "ai-tools/cursor",
-              "ai-tools/claude-code",
-              "ai-tools/windsurf"
+              "governance/case-state-schema",
+              "governance/mixed-case-handling",
+              "governance/inference-boundary",
+              "governance/anti-patterns"
             ]
           }
         ]
       },
       {
-        "tab": "API reference",
+        "tab": "Reference",
         "groups": [
           {
-            "group": "API documentation",
+            "group": "Techniques",
             "pages": [
-              "api-reference/introduction"
+              "techniques/overview",
+              "techniques/v1-diagnostic",
+              "techniques/v2-v5-framework-clearing",
+              "techniques/v6-v12-specialized"
             ]
           },
           {
-            "group": "Endpoint examples",
+            "group": "Tactics",
             "pages": [
-              "api-reference/endpoint/get",
-              "api-reference/endpoint/create",
-              "api-reference/endpoint/delete",
-              "api-reference/endpoint/webhook"
+              "tactics/overview",
+              "tactics/evidence-register",
+              "tactics/deformation-register",
+              "tactics/meta-register"
+            ]
+          },
+          {
+            "group": "Procedures",
+            "pages": [
+              "procedures/overview",
+              "procedures/p1-p4-restoration",
+              "procedures/p5-p7-specialized"
+            ]
+          },
+          {
+            "group": "Case Library",
+            "pages": [
+              "case-library/noetic-profiles",
+              "case-library/doctrinal-objections",
+              "case-library/revelation-transmission"
+            ]
+          },
+          {
+            "group": "Terminology",
+            "pages": [
+              "terminology"
             ]
           }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
-    }
-  },
-  "contextual": {
-    "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
+    ]
   }
 }
